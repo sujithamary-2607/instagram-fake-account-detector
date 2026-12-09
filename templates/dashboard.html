@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Instagram Fake Account Detection</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="/" class="logo">Instagram Fake Account Detection</a>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/about">About</a></li>
+                <li><a href="/detect">Detect</a></li>
+                <li><a href="/dashboard">Dashboard</a></li>
+            </ul>
+            <div class="user-info">
+                <span>Welcome, {{ username }}</span>
+                <a href="/logout" class="btn">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="dashboard-section">
+            <h2>Your Detection History</h2>
+            
+            {% if history %}
+            <ul class="history-list">
+                {% for item in history|reverse %}
+                <li class="history-item">
+                    <div class="history-img">
+                        {% if item.profile_pic_url %}
+                        <img src="{{ item.profile_pic_url }}" alt="Profile Picture" onerror="this.style.display='none'">
+                        {% endif %}
+                    </div>
+                    <div class="history-content">
+                        <div class="history-username">@{{ item.profile.username }}</div>
+                        <div class="history-timestamp">{{ item.timestamp }}</div>
+                        <div class="history-prediction {% if item.prediction == 'Fake' %}fake{% else %}real{% endif %}">
+                            {{ item.prediction }} Account
+                            {% if item.confidence %}
+                            ({{ "%.2f"|format(item.confidence) }}% confidence)
+                            {% endif %}
+                        </div>
+                    </div>
+                </li>
+                {% endfor %}
+            </ul>
+            {% else %}
+            <div class="no-history">
+                <p>You haven't checked any accounts yet.</p>
+                <a href="/detect" class="btn">Check Your First Account</a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>

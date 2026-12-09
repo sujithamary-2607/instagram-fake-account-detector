@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - Instagram Fake Account Detection</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="/" class="logo">Instagram Fake Account Detection</a>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/about">About</a></li>
+                <li><a href="/detect">Detect</a></li>
+                <li><a href="/dashboard">Dashboard</a></li>
+            </ul>
+            <div class="user-info">
+                <span>Welcome, {{ username }}</span>
+                <a href="/logout" class="btn">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Detect Fake Instagram Accounts</h1>
+                <p>Our advanced machine learning algorithm analyzes Instagram profiles to determine if they're genuine or fake. Protect yourself from scams and fake followers.</p>
+                <a href="/detect" class="btn">Check an Account Now</a>
+            </div>
+            <div class="hero-image">
+                <img src="static/images/instagram-logo.jpg" alt="Instagram Logo">
+            </div>
+        </section>
+    </div>
+</body>
+</html>

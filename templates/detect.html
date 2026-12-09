@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detect - Instagram Fake Account Detection</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="/" class="logo">Instagram Fake Account Detection</a>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/about">About</a></li>
+                <li><a href="/detect">Detect</a></li>
+                <li><a href="/dashboard">Dashboard</a></li>
+            </ul>
+            <div class="user-info">
+                <span>Welcome, {{ username }}</span>
+                <a href="/logout" class="btn">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="detect-form">
+            <h2>Check Instagram Account</h2>
+            <form method="POST" action="/detect">
+                <div class="input-group">
+                    <input type="text" name="username" placeholder="Enter Instagram username" required>
+                    <button type="submit">Check</button>
+                </div>
+            </form>
+
+            {% if error %}
+                <div class="error">{{ error }}</div>
+            {% elif profile %}
+                <div class="profile-card">
+                    <div class="profile-header">
+                        <div class="profile-img">
+                            {% if profile_pic_url %}
+                            <img src="{{ profile_pic_url }}" alt="Profile Picture" onerror="this.style.display='none'">
+                            {% endif %}
+                        </div>
+                        <div class="profile-info">
+                            <h2>{{ profile.full_name }}</h2>
+                            <p>@{{ profile.username }}</p>
+                        </div>
+                    </div>
+                    
+                    <div class="profile-stats">
+                        <div class="stat">
+                            <div class="stat-value">{{ profile.media_count }}</div>
+                            <div class="stat-label">Posts</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">{{ profile.follower_count }}</div>
+                            <div class="stat-label">Followers</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">{{ profile.following_count }}</div>
+                            <div class="stat-label">Following</div>
+                        </div>
+                    </div>
+                    
+                    <div class="profile-details">
+                        <p><strong>Bio:</strong> {{ profile.biography or "No bio available" }}</p>
+                        <p><strong>Verified:</strong> {{ "Yes" if profile.is_verified else "No" }}</p>
+                        <p><strong>Private:</strong> {{ "Yes" if profile.is_private else "No" }}</p>
+                    </div>
+
+                    {% if prediction %}
+                        <div class="prediction {% if prediction == 'Fake' %}fake{% else %}real{% endif %}">
+                            {% if prediction == 'Fake' %}❌ Fake Account{% else %}✅ Real Account{% endif %}
+                        </div>
+                        
+                        {% if confidence %}
+                        <div class="confidence">
+                            <strong>Confidence:</strong> {{ "%.2f"|format(confidence) }}%
+                        </div>
+                        {% endif %}
+                    {% endif %}
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>
