@@ -18,7 +18,7 @@ except:
 API_URL = "https://instagram-premium-api-2023.p.rapidapi.com/v1/user/by/username"
 HEADERS = {
     "x-rapidapi-host": "instagram-premium-api-2023.p.rapidapi.com",
-    "x-rapidapi-key": "5a5e2b4c0emsh3544c24f8499589p1df63cjsn2a619726926e"
+    "x-rapidapi-key": "YOUR API KEY HERE"        #need to add your api key here
 }
 
 # Dummy user database (in production, use a real database)
